@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda",
-      "source": {
-        "revision": "5422e9a55fc3638f71f22c9834750010f5698e6f",
-        "path": "README.md",
-        "sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, the question asking if equation (1) remains true.",
-        "prior_credit": "Paul Erdős posed the real-number question. Ralph Alexander constructed examples of linear size, as reported by Paul Erdős in 1980 and by Erdős and Ronald L. Graham. The construction refutes the upper bound in the question."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist constants $0<c_2<c_1$ such that for all sufficiently large positive integers $n$ the following bounds hold?\n\n$$\n\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}.\n$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于实数成对乘积分离的双边估计问题",
           "value": "命题保留整数双边估计移植到实数乘积间距至少为一的原问。线性规模的例子可否证其上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The two interval endpoints and unit product distance are allowed. Each product has two distinct factors, the two compared pairs can share one factor, and the bounds on the extremal size are strict. The eventual quantifier permits a threshold of at least two.",
+        "correspondence": {
+          "conclusion": "There exist fixed ordered positive real constants so that, for every sufficiently large integer n, some admissible set exceeds the lower bound and every admissible set lies below the upper bound.",
+          "correspondence": "Increasing representatives normalize unordered pairs. Each distinct pair has a separate product in the compact interval from one to n squared, and these product values are one-separated. The number of pairs is bounded, so the nonempty collection of admissible cardinalities has an attained maximum. This gives the equivalence in both directions between the two strict bounds on that maximum and the Lean quantifiers.",
+          "definitions": "The largest size of an admissible subset of the closed real interval corresponds to the maximum of the cardinalities of the admissible finite sets. Prime counting includes the integer endpoint, and the scale uses the natural logarithm.",
+          "hypotheses": "Both factors in each pair belong to the finite real set and are different. The two unordered pairs are different and may have one member in common. Their products have absolute difference at least one.",
+          "reviewer": "site-review--b2dAIeVOODXAFj3ab0r6PHpafFjlLSPA0rcKIFJzsE",
+          "scope": "The frozen claim is the real-number question about equation (1) in the 1977 source. The integer comparison supplies the formula. The later linear-size construction refutes the upper bound of the real claim.",
+          "source_statement": "Paul Erdős, Problems and results on combinatorial number theory III (1977), section 9, printed page 67, PDF page 25. After equation (2) and the displayed real-product separation condition he asks, “Does (1) remain true?” Equation (1) has two strict bounds and orders the positive constants as in the frozen statement."
+        },
+        "dependencies": "The Lean text uses Mathlib finite sets, real order and powers, prime counting, the natural logarithm, and eventuality at atTop. This review checks the frozen source text and its mathematical correspondence.",
+        "domains": "The interval endpoints are one and the positive integer n embedded in the reals. The candidate sets have real elements. The threshold quantifier ranges over the natural numbers, and the bounds use real constants and cardinalities cast to the reals.",
+        "evidence": {
+          "audit_sha256": "e6e7ce5d6b5cb776449d758e827dbd7ce40110912e1a312d8beb08e5ff492064",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fed22a2ac529c9594ac8a97d90a995d51ee82d6e33d2a48a39bc56d45cee21bc"
+        },
+        "nonvacuity": "The empty set is admissible and singletons exist for n at least one. A set with three points already gives several pair comparisons. Since one-separated products in an interval of length n squared minus one have bounded cardinality, an extremal feasible set exists for every positive integer n.",
+        "preparer": "site-publication-5422e9a55fc3638f71f22c9834750010f5698e6f",
+        "reviewer": "site-review--b2dAIeVOODXAFj3ab0r6PHpafFjlLSPA0rcKIFJzsE",
+        "source_sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a",
+        "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, the question asking if equation (1) remains true.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the real-number question. Ralph Alexander constructed examples of linear size, as reported by Paul Erdős in 1980 and by Erdős and Ronald L. Graham. The construction refutes the upper bound in the question.",
+        "revision": "5422e9a55fc3638f71f22c9834750010f5698e6f",
+        "sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a"
+      },
+      "state": "ready",
+      "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda"
     }
   }
 }
