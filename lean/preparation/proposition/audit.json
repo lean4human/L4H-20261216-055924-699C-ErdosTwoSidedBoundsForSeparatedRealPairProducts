@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两端采用非严格不等式，原文允许取到 1 或 n。",
+      "clause": "closed-real-interval",
+      "conclusion": "这段谓词逐项表达冻结稿对所有候选集合施加的定义域条件。",
+      "definitions": "Lean 将自然数 n 转成实数，与实数 1 组成闭区间。",
+      "dependencies": "这里使用实数的序与自然数嵌入，按元素比较两个端点。",
+      "hypotheses": "冻结稿的候选对象是有限实数集合，全部元素都必须属于这个区间。",
+      "nonvacuity": "每个正整数 n 都使单点集合 {1} 满足端点条件。",
+      "quantifiers": "对候选有限集合中的每个实数 x 都要求满足上下端点约束。",
+      "scope_and_credit": "1977 年印刷第 67 页在式（2）后用带闭端点的递增实数列提出问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "至少两个不同元素才形成一个候选对。集合大小为二时恰好有一个候选对。",
+      "clause": "pairs-of-two-different-elements",
+      "conclusion": "成员约束与两个严格次序准确表达取自集合的两个二元子集。",
+      "definitions": "每个无序对由严格递增的两个元素表示，因此每对具有唯一表示。",
+      "dependencies": "Finset 实数成员资格和实数的线性序足以表达这一条件。",
+      "hypotheses": "两边的因子分别要求 a 小于 b 及 c 小于 d。另一乘积可与第一乘积共用一个因子。",
+      "nonvacuity": "例如三个不同元素已形成三个候选对，共用因子的比较可以实际出现。",
+      "quantifiers": "四个实数变量都在分离谓词中全称量化，再逐一检查集合成员资格。",
+      "scope_and_credit": "1977 年原问比较成对乘积。1980 年式（8）中用于构造的成对和明确取 i 小于 j。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两对完全相同时条件不触发。交换同一对中的两个元素也只给出同一个递增代表。",
+      "clause": "distinct-unordered-pairs",
+      "conclusion": "Lean 的析取逐字对应两个有序代表不同这一要求。",
+      "definitions": "两个有序代表不等恰好等价于至少一个对应坐标不等。",
+      "dependencies": "严格递增的代表消除了乘法交换导致的重复表示，坐标不等可直接表达。",
+      "hypotheses": "分离条件仅比较不同的两个二元子集，允许两对共享一个坐标。",
+      "nonvacuity": "例如在集合 {1, 2, 3} 中，(1, 2) 与 (1, 3) 符合两对互异的前提。",
+      "quantifiers": "对任意两对已按递增次序排列的集合元素检查其坐标是否相同。",
+      "scope_and_credit": "第 67 页的指标表述简略。按不同成对乘积比较来读，与第 102 页的构造一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "距离刚好等于一时仍可接受。例如 {1, 2, 3} 的乘积为 2、3 和 6。",
+      "clause": "unit-product-separation",
+      "conclusion": "Lean 写成一小于等于距离，与双语题面的距离大于等于一等价。",
+      "definitions": "实数乘积之差的绝对值度量两个乘积的距离，交换两对保持距离。",
+      "dependencies": "该谓词只需要实数乘法、减法、绝对值与序。",
+      "hypotheses": "距离比较的前提正是四个因子的成员资格及两对分别递增、彼此互异。",
+      "nonvacuity": "在至少三个元素时分离条件具有实质限制，重合的乘积会因距离为零而失败。",
+      "quantifiers": "对所有满足成员、成对次序与互异条件的两对元素施加同一距离下界。",
+      "scope_and_credit": "1977 年印刷第 67 页在实数列后展示该非严格间距。领域标签适用于乘积极值问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值可取至少为二，因此自然数零与一处的尺度取值不干扰问题。",
+      "clause": "fixed-ordered-constants-eventually",
+      "conclusion": "同一对常数必须同时给出两侧界，允许选择适当的充分大阈值。",
+      "definitions": "自然数 atTop 上的最终成立等价于存在阈值且对不小于阈值的每个自然数成立。",
+      "dependencies": "量词依赖 Filter.atTop 在自然数序上的含义和两个实常数的严格序。",
+      "hypotheses": "严格的零小于 lower 小于 upper 对应题面的 c₂ 和 c₁，二者均为正数。",
+      "nonvacuity": "自然数的任意尾段都有无界多项，沿无界子列违反上界足以否证最终成立。",
+      "quantifiers": "先选一次实数常数 lower 和 upper，再对同一阈值后的全部自然数要求两侧界。",
+      "scope_and_credit": "1977 年原文问式（1）的两侧估计能否延伸到实数列，该式先标出 0 小于 c₂ 小于 c₁。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n 为素数，素数计数包含 n 本身。渐近比较仍对充分大的每个 n 作出。",
+      "clause": "prime-counting",
+      "conclusion": "双语正文都把 π(n) 定义为不超过 n 的素数个数，Lean 两边使用同一个基准。",
+      "definitions": "Nat.primeCounting n 计数不超过 n 的素数，再转成实数。",
+      "dependencies": "这里依赖 Mathlib 的自然数素数计数及其到实数的类型转换。",
+      "hypotheses": "n 与候选集合的实数右端点来自同一自然数参数。",
+      "nonvacuity": "该计数是由 n 确定的量，存在量词选择的只是乘在误差尺度上的常数。",
+      "quantifiers": "对每个进入最终成立区间的自然数 n，两个端点都使用该 n 的素数计数。",
+      "scope_and_credit": "素数计数源于第 67 页式（1）。它也是管理读回中数论领域标签的直接依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 至少为二时实幂的两个底数严格为正，避免对数为零处的表达问题。",
+      "clause": "scale",
+      "conclusion": "题面的尺度为 n 的四分之三次方除以自然对数的二分之三次方。",
+      "definitions": "Lean 用四分之三和负二分之三作为实数指数，对应分子与分母中的幂。",
+      "dependencies": "尺度用 Mathlib 的 Real.log 和实指数幂，除法作用于实数常量。",
+      "hypotheses": "对充分大的正整数 n，n 与其自然对数均为正，负指数给出分母中的幂。",
+      "nonvacuity": "在 n 至少为二时尺度为正且小于线性增长阶，故严格的常数次序给出有序端点。",
+      "quantifiers": "同一尺度出现在每个 n 的上下两界中，常数与 n 分别量化。",
+      "scope_and_credit": "原问所回指的式（1）在两边使用同一对数幂分母。式（2）仅提供段落定位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于实数下界的可行基数不构成见证。对不是整数的下界直接比较实数。",
+      "clause": "strict-lower-bound-witness",
+      "conclusion": "有一个可行基数严格超过下界恰好等价于最大可行基数严格超过下界。",
+      "definitions": "最大可行基数由实际集合达到，因为容许基数非空且有界。",
+      "dependencies": "用有限集合的基数以及有界非空自然数集存在最大值来解释存在见证的写法。",
+      "hypotheses": "见证集合需要满足区间成员条件和每一组不同成对乘积的分离条件。",
+      "nonvacuity": "空集给出可行基数零。所有成对乘积在一到 n² 间并至少相距一，所以其数目至多 n²。",
+      "quantifiers": "对最终区间内的每个 n 单独选择一个可行集合，作为严格下界成立的见证。",
+      "scope_and_credit": "第 67 页式（1）的左半保留在完整目标内。后续构造的否证用到右半上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亚历山大的实数端点向上取整保持可行性和基数的正比例增长，足以覆盖整数参数取值。",
+      "clause": "strict-upper-bound-for-every-set",
+      "conclusion": "任何超过候选上界的可行基数都使该上界失效，无界多个这样的 n 便否证完整合取。",
+      "definitions": "最大值在可行基数中取到，故对所有候选的严格上界等价于对最大值的严格上界。",
+      "dependencies": "严格上界的语义依赖可行基数确有最大值。文献否证另用素数计数的次线性增长。",
+      "hypotheses": "候选集仍采用闭区间与单位乘积分离，允许把实数端点向上取整以得到整数端点。",
+      "nonvacuity": "对任何固定的 upper，素数计数和误差项都是 o(n)，线性基数沿无界子列最终超过该阈值。",
+      "quantifiers": "对最终区间内每个 n 的所有可行有限实数集合都要求同一严格上界。",
+      "scope_and_credit": "亚历山大构造详见埃尔德什 1980 年第 102 页式（7）至（9）。埃尔德什与格雷厄姆第 84 页转述结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fed22a2ac529c9594ac8a97d90a995d51ee82d6e33d2a48a39bc56d45cee21bc",
+  "repository": "lean4human/L4H-20261216-055924-699C-ErdosTwoSidedBoundsForSeparatedRealPairProducts",
+  "reviewer_operation": "site-review--b2dAIeVOODXAFj3ab0r6PHpafFjlLSPA0rcKIFJzsE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定的 1977 年 PDF 第 25 页为印刷第 67 页，第 9 节式（2）后的实数列、距离式及 “Does (1) remain true?” 连续给出定义与提问。1973 年 PDF 第 15 页为印刷第 131 页，第 10 节末在子集乘积讨论之后提出关于式（10.1）的实数问题，作为早期文献互证。1977 年引文的 sourceYear 指该版本。1980 年埃尔德什综述 PDF 第 14 页为印刷第 102 页，式（7）至（9）给出亚历山大利用不同下标的成对和所作的构造。令实数端点向上取整得到无界的整数子列，线性规模超过固定常数的次线性上界，故 prior-solution 对应完整命题的否证。埃尔德什与格雷厄姆的 PDF 第 80 页为印刷第 84 页，以 “It was suspected for a while” 起首的一段给出线性下界并指向构造出处，普通引文角色准确。原问的 open-question 分类依据所选 1977 版。",
+  "source_digest": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a",
+  "target_id": "proposition"
+}
