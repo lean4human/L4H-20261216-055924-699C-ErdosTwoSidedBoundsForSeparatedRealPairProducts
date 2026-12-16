@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-055924-699C-ErdosTwoSidedBoundsForSeparatedRealPairProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda",
+      "source": {
+        "revision": "f7cd7cdbb4c90257a1a9a2961035482f3d0224e2",
+        "path": "README.md",
+        "sha256": "d2e3a2ff8ced797dfb9656c0e33e0965d1a66ccb3f2360670eae1eadc194631e",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, the question asking if equation (1) remains true.",
+        "prior_credit": "Paul Erdős posed the real-number question. Ralph Alexander constructed examples of linear size, as reported by Paul Erdős in 1980 and by Erdős and Ronald L. Graham. The construction refutes the upper bound in the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist constants $0<c_2<c_1$ such that for all sufficiently large positive integers $n$ the following bounds hold?\n\n$$\n\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}.\n$$",
+          "title": "Erdős’s two-sided bounds for separated real pair products",
+          "value": "The proposition records the exact transfer of the integer two-sided estimate to one-separated real pair products and allows a refutation by linear-size examples."
+        },
+        "zh": {
+          "statement": "是否存在常数 $0<c_2<c_1$，使得对所有充分大的正整数 $n$，下列双边估计成立？\n\n$$\n\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}.\n$$",
+          "title": "埃尔德什关于实数成对乘积分离的双边估计问题",
+          "value": "命题保留整数双边估计移植到实数乘积间距至少为一的原问。线性规模的例子可否证其上界。"
+        }
+      }
+    }
+  }
 }
