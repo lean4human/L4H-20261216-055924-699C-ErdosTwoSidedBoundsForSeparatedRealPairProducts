@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "[1,n]",
+      "id": "closed-real-interval",
+      "lean_fragment": "(∀ x ∈ A, (1 : ℝ) ≤ x ∧ x ≤ (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a<b$",
+      "id": "pairs-of-two-different-elements",
+      "lean_fragment": "a ∈ A → b ∈ A → c ∈ A → d ∈ A → a < b → c < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(a,b)\\ne(c,d)$",
+      "id": "distinct-unordered-pairs",
+      "lean_fragment": "(a ≠ c ∨ b ≠ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|ab-cd|\\ge 1$",
+      "id": "unit-product-separation",
+      "lean_fragment": "1 ≤ |a * b - c * d|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0<c_2<c_1$",
+      "id": "fixed-ordered-constants-eventually",
+      "lean_fragment": "∃ lower upper : ℝ, 0 < lower ∧ lower < upper ∧\n    ∀ᶠ (n : ℕ) in atTop,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\pi(n)$",
+      "id": "prime-counting",
+      "lean_fragment": "Nat.primeCounting n : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^{3/4}(\\log n)^{-3/2}",
+      "id": "scale",
+      "lean_fragment": "(n : ℝ) ^ ((3 : ℝ) / 4) * (Real.log n) ^ (-(3 : ℝ) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)",
+      "id": "strict-lower-bound-witness",
+      "lean_fragment": "(∃ A : Finset ℝ, RealPairProductsSeparated n A ∧\n        (Nat.primeCounting n : ℝ) + lower * pairProductScale n < (A.card : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}",
+      "id": "strict-upper-bound-for-every-set",
+      "lean_fragment": "∀ A : Finset ℝ, RealPairProductsSeparated n A →\n        (A.card : ℝ) < (Nat.primeCounting n : ℝ) + upper * pairProductScale n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5422e9a55fc3638f71f22c9834750010f5698e6f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the strict lower bound through a finite-set witness and the strict upper bound through all admissible finite sets. Alexander’s examples refute the upper bound.",
+      "credit": "Paul Erdős posed the real-number question, recorded in his 1973 and 1977 papers. Ralph Alexander constructed linear-size examples, as reported by Erdős and by Erdős and Ronald L. Graham in 1980.",
+      "motivation": "Erdős asked whether the integer bounds, centered at the prime-counting function, also hold for the largest real set whose products of distinct pairs are separated by at least one.",
+      "statement": "Do there exist constants $0<c_2<c_1$ such that for all sufficiently large positive integers $n$ the following bounds hold?\n\n$$\n\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}.\n$$",
+      "title": "Erdős’s two-sided bounds for separated real pair products"
+    },
+    "zh": {
+      "contribution": "形式化命题用有限集合见证严格下界，并要求每个可行集合都满足严格上界。亚历山大的例子否证了上界。",
+      "credit": "保罗·埃尔德什在 1973 年和 1977 年的论文中提出这一实数问题。拉尔夫·亚历山大构造了线性规模的例子，埃尔德什以及埃尔德什与罗纳德·格雷厄姆分别在 1980 年记述了这一结果。",
+      "motivation": "埃尔德什问，整数情形以素数计数为基准的双边估计，是否也适用于不同成对乘积间距至少为一的最大实数集合。",
+      "statement": "是否存在常数 $0<c_2<c_1$，使得对所有充分大的正整数 $n$，下列双边估计成立？\n\n$$\n\\pi(n)+c_2n^{3/4}(\\log n)^{-3/2}<F_{\\mathbb R}(n)<\\pi(n)+c_1n^{3/4}(\\log n)^{-3/2}.\n$$",
+      "title": "埃尔德什关于实数成对乘积分离的双边估计问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-055924-699C-ErdosTwoSidedBoundsForSeparatedRealPairProducts",
+  "review_scope": {
+    "boundary_cases": "The two interval endpoints and unit product distance are allowed. Each product has two distinct factors, the two compared pairs can share one factor, and the bounds on the extremal size are strict. The eventual quantifier permits a threshold of at least two.",
+    "correspondence": {
+      "conclusion": "There exist fixed ordered positive real constants so that, for every sufficiently large integer n, some admissible set exceeds the lower bound and every admissible set lies below the upper bound.",
+      "correspondence": "Increasing representatives normalize unordered pairs. Each distinct pair has a separate product in the compact interval from one to n squared, and these product values are one-separated. The number of pairs is bounded, so the nonempty collection of admissible cardinalities has an attained maximum. This gives the equivalence in both directions between the two strict bounds on that maximum and the Lean quantifiers.",
+      "definitions": "The largest size of an admissible subset of the closed real interval corresponds to the maximum of the cardinalities of the admissible finite sets. Prime counting includes the integer endpoint, and the scale uses the natural logarithm.",
+      "hypotheses": "Both factors in each pair belong to the finite real set and are different. The two unordered pairs are different and may have one member in common. Their products have absolute difference at least one.",
+      "reviewer": "site-review--b2dAIeVOODXAFj3ab0r6PHpafFjlLSPA0rcKIFJzsE",
+      "scope": "The frozen claim is the real-number question about equation (1) in the 1977 source. The integer comparison supplies the formula. The later linear-size construction refutes the upper bound of the real claim.",
+      "source_statement": "Paul Erdős, Problems and results on combinatorial number theory III (1977), section 9, printed page 67, PDF page 25. After equation (2) and the displayed real-product separation condition he asks, “Does (1) remain true?” Equation (1) has two strict bounds and orders the positive constants as in the frozen statement."
+    },
+    "dependencies": "The Lean text uses Mathlib finite sets, real order and powers, prime counting, the natural logarithm, and eventuality at atTop. This review checks the frozen source text and its mathematical correspondence.",
+    "domains": "The interval endpoints are one and the positive integer n embedded in the reals. The candidate sets have real elements. The threshold quantifier ranges over the natural numbers, and the bounds use real constants and cardinalities cast to the reals.",
+    "nonvacuity": "The empty set is admissible and singletons exist for n at least one. A set with three points already gives several pair comparisons. Since one-separated products in an interval of length n squared minus one have bounded cardinality, an extremal feasible set exists for every positive integer n.",
+    "preparer": "site-publication-5422e9a55fc3638f71f22c9834750010f5698e6f",
+    "reviewer": "site-review--b2dAIeVOODXAFj3ab0r6PHpafFjlLSPA0rcKIFJzsE",
+    "source_sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a",
+    "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, the question asking if equation (1) remains true.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the real-number question. Ralph Alexander constructed examples of linear size, as reported by Paul Erdős in 1980 and by Erdős and Ronald L. Graham. The construction refutes the upper bound in the question.",
+    "revision": "5422e9a55fc3638f71f22c9834750010f5698e6f",
+    "sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a"
+  },
+  "source_digest": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a",
+  "sources": {
+    "README.md": {
+      "sha256": "2bc75d27fc66f9ebf16b45c284f6b75f9126973888e1ae4e8353db1a8207dc5a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\n/-- At distinct unordered pairs of different elements, the products differ by at least one. -/\ndef RealPairProductsSeparated (n : ℕ) (A : Finset ℝ) : Prop :=\n  (∀ x ∈ A, (1 : ℝ) ≤ x ∧ x ≤ (n : ℝ)) ∧\n    ∀ ⦃a b c d : ℝ⦄,\n      a ∈ A → b ∈ A → c ∈ A → d ∈ A → a < b → c < d →\n        (a ≠ c ∨ b ≠ d) → 1 ≤ |a * b - c * d|\n\nnoncomputable def pairProductScale (n : ℕ) : ℝ :=\n  (n : ℝ) ^ ((3 : ℝ) / 4) * (Real.log n) ^ (-(3 : ℝ) / 2)\n\n/-- Erdős's two strict bounds on the largest admissible real set. -/\ndef wishpool_target_prop : Prop :=\n  ∃ lower upper : ℝ, 0 < lower ∧ lower < upper ∧\n    ∀ᶠ (n : ℕ) in atTop,\n      (∃ A : Finset ℝ, RealPairProductsSeparated n A ∧\n        (Nat.primeCounting n : ℝ) + lower * pairProductScale n < (A.card : ℝ)) ∧\n      ∀ A : Finset ℝ, RealPairProductsSeparated n A →\n        (A.card : ℝ) < (Nat.primeCounting n : ℝ) + upper * pairProductScale n\n",
+    "state": "preparing",
+    "target_digest": "b1e0c7981ce304a42d2a169ba4c7a47d63b546c31e959811b42c00ad41cf2fda"
+  },
+  "target_id": "proposition"
+}
